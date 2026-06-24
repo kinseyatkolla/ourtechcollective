@@ -95,6 +95,38 @@ a:hover {
   color: var(--color-olive-soft);
 }
 
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul li + li {
+  margin-top: var(--space-xs);
+}
+
+ul li::before {
+  content: '▪';
+  display: inline-block;
+  margin-right: 0.4em;
+  color: var(--color-primary);
+  font-size: 1.35em;
+  line-height: 1;
+  vertical-align: -0.05em;
+}
+
+.site-nav ul li::before,
+.site-nav-mobile ul li::before,
+.link-list li::before,
+.post-list li::before {
+  content: none;
+}
+
+.site-nav ul li + li,
+.site-nav-mobile ul li + li {
+  margin-top: 0;
+}
+
 .site {
   min-height: 100vh;
   display: flex;
@@ -281,14 +313,6 @@ a.text-highlight:hover {
 
 .prose > * {
   margin: 0;
-}
-
-.prose ul {
-  padding-left: 1.35rem;
-}
-
-.prose li + li {
-  margin-top: var(--space-xs);
 }
 
 .prose strong {
@@ -501,7 +525,7 @@ a.card-link:hover h3 {
   content: '▪';
   display: inline-block;
   margin-right: 0.4em;
-  color: var(--color-olive-soft);
+  color: var(--color-primary);
 }
 
 .principle p {

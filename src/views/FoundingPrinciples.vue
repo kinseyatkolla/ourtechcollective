@@ -60,9 +60,11 @@ const principles = [
     <div class="prose">
       <p>We believe technology should serve the people who depend on it.</p>
       <p>
-        Too much of modern technology is optimized for extraction: extracting
-        attention, extracting data, extracting labor, and extracting wealth. We
-        believe there is another path.
+        <span class="text-highlight"
+          >Too much of modern technology is optimized for extraction: extracting
+          attention, extracting data, extracting labor, and extracting wealth.
+          We believe there is another path.</span
+        >
       </p>
       <p>
         Our goal is to build technology that is accountable to the communities

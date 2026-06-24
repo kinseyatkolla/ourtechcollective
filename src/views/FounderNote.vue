@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from 'vue'
+import { formatFieldNoteDate } from '../data/fieldNotes'
 
+const publishedDate = '2026-06-24'
 const email = 'kinsey@our-tech-collective.com'
 const copied = ref(false)
 let copiedTimer
@@ -23,6 +25,9 @@ async function copyEmail() {
   <article class="page">
     <header class="page-header">
       <h1>A Note from the Founder</h1>
+      <time class="post-date" :datetime="publishedDate">
+        {{ formatFieldNoteDate(publishedDate) }}
+      </time>
     </header>
 
     <div class="prose">
