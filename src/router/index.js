@@ -1,5 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import About from '../views/About.vue'
+import FieldNotePost from '../views/FieldNotePost.vue'
+import FieldNotes from '../views/FieldNotes.vue'
+import FounderNote from '../views/FounderNote.vue'
 import FoundingPrinciples from '../views/FoundingPrinciples.vue'
 import Home from '../views/Home.vue'
 import Join from '../views/Join.vue'
@@ -17,6 +20,11 @@ const routes = [
     component: About,
   },
   {
+    path: '/founder-note',
+    name: 'founder-note',
+    component: FounderNote,
+  },
+  {
     path: '/founding-principles',
     name: 'founding-principles',
     component: FoundingPrinciples,
@@ -25,6 +33,16 @@ const routes = [
     path: '/projects',
     name: 'projects',
     component: Projects,
+  },
+  {
+    path: '/field-notes',
+    name: 'field-notes',
+    component: FieldNotes,
+  },
+  {
+    path: '/field-notes/:slug',
+    name: 'field-note',
+    component: FieldNotePost,
   },
   {
     path: '/join',
@@ -36,6 +54,9 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+  scrollBehavior() {
+    return { top: 0 }
+  },
 })
 
 export default router

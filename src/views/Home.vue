@@ -9,8 +9,10 @@ const questions = [
 
 const readMore = [
   { to: "/about", label: "About" },
+  { to: "/founder-note", label: "A Note from the Founder" },
   { to: "/founding-principles", label: "Founding Principles" },
   { to: "/projects", label: "Projects" },
+  { to: "/field-notes", label: "Field Notes" },
   { to: "/join", label: "Join the Conversation" },
 ];
 </script>
@@ -37,8 +39,10 @@ const readMore = [
       </p>
       <p>We think there may be another way.</p>
       <p>
-        Our Tech Collective is an exploration of community-owned technology:
-        software that is accountable to the people who depend on it.
+        <span class="text-highlight"
+          >Our Tech Collective is an exploration of community-owned technology:
+          software that is accountable to the people who depend on it.</span
+        >
       </p>
       <p>
         We're interested in questions of ownership, governance, creator
@@ -64,7 +68,9 @@ const readMore = [
       >
         <h3>Fig</h3>
         <p>
-          A social publishing platform that turns your feed into a printed zine.
+          A social publishing platform that turns your feed into a printed
+          zine. Exploring creator participation, community ownership, and
+          alternatives to engagement-driven social media.
         </p>
       </a>
       <p class="text-warm"><em>(More projects coming soon.)</em></p>
