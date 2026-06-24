@@ -565,6 +565,48 @@ a.card-link:hover h3 {
   box-shadow: 4px 4px 0 var(--color-primary);
 }
 
+.poll-option-block {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    135deg,
+    rgba(194, 180, 181, 0.45) 0%,
+    rgba(185, 196, 213, 0.45) 100%
+  );
+}
+
+.poll-option-block--selected {
+  box-shadow: 4px 4px 0 var(--color-primary);
+}
+
+.poll-option-block--leading {
+  border-left: 3px solid var(--color-primary);
+}
+
+.poll-option--in-block {
+  background: none;
+  box-shadow: none;
+}
+
+.poll-option--in-block.poll-option--selected {
+  box-shadow: none;
+}
+
+.poll-option-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.poll-option-idea-preview {
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
 .poll-option--leading {
   border-left: 3px solid var(--color-primary);
 }
@@ -616,6 +658,13 @@ a.card-link:hover h3 {
     rgba(194, 180, 181, 0.35) 0%,
     rgba(185, 196, 213, 0.35) 100%
   );
+}
+
+.poll-custom--in-block {
+  margin: 0;
+  padding: 0 var(--space-md) var(--space-md);
+  background: none;
+  border-top: 1px dashed var(--color-border);
 }
 
 .poll-custom-label {

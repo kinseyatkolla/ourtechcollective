@@ -37,6 +37,22 @@ const yourVoteLabel = computed(() =>
   getPollLabel(userVote.value, userCustomText.value),
 )
 
+const otherIdeaSubmitted = computed(
+  () =>
+    userVote.value === OTHER_OPTION_ID && Boolean(userCustomText.value.trim()),
+)
+
+const customIdeaPreview = computed(() => {
+  const text = userCustomText.value.trim()
+  if (!text) return ''
+  if (text.length <= 20) return text
+  return `${text.slice(0, 20)}…`
+})
+
+const showCustomIdeaForm = computed(
+  () => selected.value === OTHER_OPTION_ID && !otherIdeaSubmitted.value,
+)
+
 async function loadPoll() {
   loading.value = true
   error.value = null
@@ -153,7 +169,62 @@ onMounted(loadPoll)
         <fieldset class="poll-options" :disabled="saving">
           <legend class="visually-hidden">What should we build next?</legend>
           <template v-for="option in pollOptions" :key="option.id">
+            <div
+              v-if="option.custom"
+              class="poll-option-block"
+              :class="{
+                'poll-option-block--selected': selected === option.id,
+                'poll-option-block--leading':
+                  userVote && leaders.includes(option.id) && totalVotes > 0,
+              }"
+            >
+              <label class="poll-option poll-option--in-block">
+                <input
+                  :checked="selected === option.id"
+                  type="radio"
+                  name="next-project"
+                  :value="option.id"
+                  @change="onVoteChange(option.id)"
+                />
+                <span class="poll-option-content">
+                  <span class="poll-option-label">{{ option.label }}</span>
+                  <span
+                    v-if="otherIdeaSubmitted && selected === option.id"
+                    class="poll-option-idea-preview"
+                  >
+                    {{ customIdeaPreview }}
+                  </span>
+                </span>
+                <span v-if="userVote" class="poll-option-count">
+                  {{ counts[option.id] ?? 0 }}
+                  {{ (counts[option.id] ?? 0) === 1 ? 'vote' : 'votes' }}
+                </span>
+              </label>
+
+              <div v-if="showCustomIdeaForm" class="poll-custom poll-custom--in-block">
+                <label class="poll-custom-label" for="poll-custom-idea">
+                  What's your idea?
+                </label>
+                <textarea
+                  id="poll-custom-idea"
+                  v-model="customIdea"
+                  class="poll-custom-input"
+                  rows="3"
+                  placeholder="Tell us what you'd like to see us build…"
+                  :disabled="saving"
+                />
+                <button
+                  type="submit"
+                  class="poll-custom-submit"
+                  :disabled="saving || customIdea.trim().length < 3"
+                >
+                  Submit idea
+                </button>
+              </div>
+            </div>
+
             <label
+              v-else
               class="poll-option"
               :class="{
                 'poll-option--selected': selected === option.id,
@@ -174,30 +245,6 @@ onMounted(loadPoll)
                 {{ (counts[option.id] ?? 0) === 1 ? 'vote' : 'votes' }}
               </span>
             </label>
-
-            <div
-              v-if="option.custom && selected === OTHER_OPTION_ID"
-              class="poll-custom"
-            >
-              <label class="poll-custom-label" for="poll-custom-idea">
-                What's your idea?
-              </label>
-              <textarea
-                id="poll-custom-idea"
-                v-model="customIdea"
-                class="poll-custom-input"
-                rows="3"
-                placeholder="Tell us what you'd like to see us build…"
-                :disabled="saving"
-              />
-              <button
-                type="submit"
-                class="poll-custom-submit"
-                :disabled="saving || customIdea.trim().length < 3"
-              >
-                Submit idea
-              </button>
-            </div>
           </template>
         </fieldset>
       </form>
