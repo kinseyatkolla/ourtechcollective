@@ -68,6 +68,15 @@ watch(menuOpen, (open) => {
           </RouterLink>
         </li>
       </ul>
+      <RouterLink to="/" class="site-nav-mobile-logo" @click="closeMenu">
+        <img
+          :src="logoUrl"
+          alt="Our Tech Collective"
+          class="site-footer-logo"
+          width="80"
+          height="80"
+        />
+      </RouterLink>
     </nav>
 
     <main class="site-main">

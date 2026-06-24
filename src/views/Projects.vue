@@ -18,6 +18,7 @@ const userCustomText = ref('')
 const loading = ref(true)
 const saving = ref(false)
 const configured = ref(false)
+const pollAvailable = ref(false)
 const error = ref(null)
 
 const leaders = computed(() => getPollLeaders(counts.value, pollOptions))
@@ -48,6 +49,9 @@ async function loadPoll() {
   selected.value = state.userVote ?? ''
   customIdea.value = state.userCustomText ?? ''
   error.value = state.error
+  if (state.configured && !state.error) {
+    pollAvailable.value = true
+  }
   loading.value = false
 }
 
@@ -137,85 +141,74 @@ onMounted(loadPoll)
       <p class="text-warm"><em>(More projects coming soon.)</em></p>
     </section>
 
-    <section class="section">
+    <section v-if="pollAvailable" class="section">
       <h2>What should we build next?</h2>
 
-      <p v-if="!configured && !loading && !error" class="poll-status">
-        Poll setup is incomplete. Add Supabase environment variables to enable
-        voting.
+      <p v-if="userVote && totalVotes > 0 && leaderLabel" class="poll-leader">
+        Currently leading:
+        <strong>{{ leaderLabel }}</strong>
       </p>
 
-      <p v-else-if="loading" class="poll-status">Loading poll…</p>
+      <form class="poll" @submit.prevent="submitCustomIdea">
+        <fieldset class="poll-options" :disabled="saving">
+          <legend class="visually-hidden">What should we build next?</legend>
+          <template v-for="option in pollOptions" :key="option.id">
+            <label
+              class="poll-option"
+              :class="{
+                'poll-option--selected': selected === option.id,
+                'poll-option--leading':
+                  userVote && leaders.includes(option.id) && totalVotes > 0,
+              }"
+            >
+              <input
+                :checked="selected === option.id"
+                type="radio"
+                name="next-project"
+                :value="option.id"
+                @change="onVoteChange(option.id)"
+              />
+              <span class="poll-option-label">{{ option.label }}</span>
+              <span v-if="userVote" class="poll-option-count">
+                {{ counts[option.id] ?? 0 }}
+                {{ (counts[option.id] ?? 0) === 1 ? 'vote' : 'votes' }}
+              </span>
+            </label>
 
-      <template v-else>
-        <p v-if="totalVotes > 0 && leaderLabel" class="poll-leader">
-          Currently leading:
-          <strong>{{ leaderLabel }}</strong>
-        </p>
-
-        <p v-else-if="configured" class="poll-status">Be the first to vote.</p>
-
-        <form class="poll" @submit.prevent="submitCustomIdea">
-          <fieldset class="poll-options" :disabled="saving">
-            <legend class="visually-hidden">What should we build next?</legend>
-            <template v-for="option in pollOptions" :key="option.id">
-              <label
-                class="poll-option"
-                :class="{
-                  'poll-option--selected': selected === option.id,
-                  'poll-option--leading':
-                    leaders.includes(option.id) && totalVotes > 0,
-                }"
-              >
-                <input
-                  :checked="selected === option.id"
-                  type="radio"
-                  name="next-project"
-                  :value="option.id"
-                  @change="onVoteChange(option.id)"
-                />
-                <span class="poll-option-label">{{ option.label }}</span>
-                <span class="poll-option-count">
-                  {{ counts[option.id] ?? 0 }}
-                  {{ (counts[option.id] ?? 0) === 1 ? 'vote' : 'votes' }}
-                </span>
+            <div
+              v-if="option.custom && selected === OTHER_OPTION_ID"
+              class="poll-custom"
+            >
+              <label class="poll-custom-label" for="poll-custom-idea">
+                What's your idea?
               </label>
-
-              <div
-                v-if="option.custom && selected === OTHER_OPTION_ID"
-                class="poll-custom"
+              <textarea
+                id="poll-custom-idea"
+                v-model="customIdea"
+                class="poll-custom-input"
+                rows="3"
+                placeholder="Tell us what you'd like to see us build…"
+                :disabled="saving"
+              />
+              <button
+                type="submit"
+                class="poll-custom-submit"
+                :disabled="saving || customIdea.trim().length < 3"
               >
-                <label class="poll-custom-label" for="poll-custom-idea">
-                  What's your idea?
-                </label>
-                <textarea
-                  id="poll-custom-idea"
-                  v-model="customIdea"
-                  class="poll-custom-input"
-                  rows="3"
-                  placeholder="Tell us what you'd like to see us build…"
-                  :disabled="saving"
-                />
-                <button
-                  type="submit"
-                  class="poll-custom-submit"
-                  :disabled="saving || customIdea.trim().length < 3"
-                >
-                  Submit idea
-                </button>
-              </div>
-            </template>
-          </fieldset>
-        </form>
+                Submit idea
+              </button>
+            </div>
+          </template>
+        </fieldset>
+      </form>
 
-        <p v-if="userVote" class="poll-your-vote">
-          Your vote: {{ yourVoteLabel }}
-        </p>
-        <p v-else-if="configured" class="poll-status">Select an option to vote.</p>
+      <p v-if="userVote" class="poll-your-vote">
+        Your vote: {{ yourVoteLabel }}
+      </p>
+      <p v-else class="poll-status">Select an option to vote.</p>
 
-        <p v-if="saving" class="poll-status">Saving…</p>
-        <p v-if="error" class="poll-error">{{ error }}</p>
-      </template>
+      <p v-if="saving" class="poll-status">Saving…</p>
+      <p v-if="error" class="poll-error">{{ error }}</p>
     </section>
   </article>
 </template>
